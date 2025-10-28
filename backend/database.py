@@ -1,13 +1,16 @@
 import psycopg2
 from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
+import os
+from dotenv import load_dotenv, find_dotenv
+load_dotenv(find_dotenv()) # loads .env from the project root
 
 # Database configuration
 DB_CONFIG = {
-    'host': 'localhost',
-    'database': 'insider_threat_db',
-    'user': 'postgres',
-    'password': 'shreyau18',  # Change this to your PostgreSQL password
-    'port': 3000
+'host': os.getenv('DB_HOST', 'localhost'),
+'database': os.getenv('DB_NAME', 'insider_threat_db'),
+'user': os.getenv('DB_USER', 'postgres'),
+'password': os.getenv('DB_PASSWORD', ''),
+'port': int(os.getenv('DB_PORT', '3000')),
 }
 
 def create_tables():
