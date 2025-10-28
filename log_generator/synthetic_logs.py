@@ -7,7 +7,7 @@ from faker import Faker
 fake = Faker()
 
 BACKEND_URL = "http://localhost:8000"
-GENERATION_INTERVAL = 3
+GENERATION_INTERVAL = 5
 
 USERS = [
     {"id": "emp_001", "name": "Alice Johnson", "role": "Engineer", "risk": "low"},
