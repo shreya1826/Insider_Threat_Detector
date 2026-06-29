@@ -201,6 +201,22 @@ def get_stats():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/api/predict/{user_id}")
+def predict_user_risk(user_id: str):
+    """Get ML prediction for a user"""
+    import sys
+    sys.path.append('../ml_pipeline')
+    from predict import predict_danger_level
+    
+    try:
+        result = predict_danger_level(user_id, days_back=7)
+        if result:
+            return result
+        else:
+            raise HTTPException(status_code=404, detail="No recent data for prediction")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
